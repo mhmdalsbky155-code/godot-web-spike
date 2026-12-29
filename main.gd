@@ -70,7 +70,7 @@ func _lamp(z: float) -> void:
     m.albedo_color = Color(0.95, 0.9, 0.8)
     m.emission_enabled = true
     m.emission = Color(1.0, 0.84, 0.6)
-    m.emission_energy_multiplier = 4.0
+    m.emission_energy_multiplier = 2.2
     var mi := MeshInstance3D.new()
     mi.mesh = b
     mi.material_override = m
@@ -78,8 +78,8 @@ func _lamp(z: float) -> void:
     add_child(mi)
     var l := OmniLight3D.new()
     l.light_color = Color(1.0, 0.8, 0.58)
-    l.light_energy = 0.9
-    l.omni_range = 7.5
+    l.light_energy = 0.35
+    l.omni_range = 6.0
     l.position = Vector3(0, H - 0.15, z)
     add_child(l)
 
@@ -140,9 +140,9 @@ func _setup_environment() -> void:
     env.background_color = Color(0.012, 0.016, 0.022)
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     env.ambient_light_color = Color(0.42, 0.52, 0.68)
-    env.ambient_light_energy = 0.16
+    env.ambient_light_energy = 0.07
     env.tonemap_mode = Environment.TONE_MAPPER_ACES
-    env.tonemap_exposure = 1.15
+    env.tonemap_exposure = 1.0
     env.tonemap_white = 6.0
     env.glow_enabled = true
     env.glow_intensity = 0.5
@@ -151,8 +151,8 @@ func _setup_environment() -> void:
     env.glow_hdr_threshold = 1.0
     env.fog_enabled = true
     env.fog_light_color = Color(0.14, 0.18, 0.22)
-    env.fog_light_energy = 0.7
-    env.fog_density = 0.055
+    env.fog_light_energy = 0.5
+    env.fog_density = 0.085
     env.fog_aerial_perspective = 0.3
     env.adjustment_enabled = true
     env.adjustment_contrast = 1.06
@@ -170,11 +170,11 @@ func _setup_camera() -> void:
     cam.current = true
     torch = SpotLight3D.new()
     torch.light_color = Color(1.0, 0.86, 0.66)
-    torch.light_energy = 7.0
-    torch.spot_range = 20.0
-    torch.spot_angle = 33.0
-    torch.spot_angle_attenuation = 1.2
-    torch.spot_attenuation = 1.1
+    torch.light_energy = 9.0
+    torch.spot_range = 16.0
+    torch.spot_angle = 30.0
+    torch.spot_angle_attenuation = 1.8
+    torch.spot_attenuation = 1.3
     torch.shadow_enabled = true
     torch.shadow_bias = 0.02
     torch.position = Vector3(0.26, -0.16, -0.1)
@@ -187,5 +187,5 @@ func _process(delta: float) -> void:
         cam.rotation.z = sin(t * 0.9) * 0.006
         cam.rotation.y = sin(t * 0.45) * 0.045
     if torch != null:
-        torch.light_energy = 7.0 + sin(t * 11.0) * 0.25 + sin(t * 6.3) * 0.15
+        torch.light_energy = 9.0 + sin(t * 11.0) * 0.25 + sin(t * 6.3) * 0.15
         torch.rotation.x = sin(t * 0.7) * 0.02
